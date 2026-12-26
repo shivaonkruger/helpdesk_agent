@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-helpdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-helpdesk_admin_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-helpdesk}
+      # Used by db/ init scripts to create the least-privilege role the MCP server connects with
+      MCP_DB_USER: ${MCP_DB_USER:-helpdesk_ro}
+      MCP_DB_PASSWORD: ${MCP_DB_PASSWORD:-helpdesk_ro_pw}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mcp-server:
+    build: ./mcp_server
+    environment:
+      DATABASE_URL: postgresql://${MCP_DB_USER:-helpdesk_ro}:${MCP_DB_PASSWORD:-helpdesk_ro_pw}@postgres:5432/${POSTGRES_DB:-helpdesk}
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # No host port on purpose: the MCP server has no auth, so only the api container can reach it
+    # (over the compose network). For local debugging, add:  ports: ["127.0.0.1:8001:8001"]
+
+  api:
+    build: ./api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MCP_URL: http://mcp-server:8001/mcp
+      CHROMA_DIR: /data/chroma
+    volumes:
+      - app_data:/data
+    depends_on:
+      - mcp-server
+    ports:
+      - "8000:8000"
+
+volumes:
+  pg_data:
+  app_data:
