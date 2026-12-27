@@ -7,34 +7,27 @@
 <title>Acme HR &amp; IT Helpdesk</title>
 <style>
   :root {
-    /* midnight -> magenta palette */
-    --bg-0: #0b0614; --bg-1: #1a0b2e; --bg-2: #2a0a2f;
-    --ink: #f5eefc; --muted: #b9a8cc;
-    --accent: #ec4899; --accent-2: #a855f7;
-    --grad: linear-gradient(135deg, var(--accent), var(--accent-2));
+    /* black / white / blue palette */
+    --bg-0: #000000; --bg-1: #03050b; --bg-2: #07101f;
+    --ink: #ffffff; --muted: #a3a3a3;
+    --accent: #3b82f6; --accent-2: #1d4ed8;
+    --grad: var(--accent);  /* solid, no gradients */
     /* glass */
-    --glass: rgba(255,255,255,.06); --glass-strong: rgba(255,255,255,.10); --glass-deep: rgba(10,4,20,.45);
+    --glass: rgba(255,255,255,.06); --glass-strong: rgba(255,255,255,.10); --glass-deep: rgba(0,0,0,.55);
     --glass-line: rgba(255,255,255,.12); --glass-shadow: 0 8px 32px rgba(0,0,0,.35);
     --blur: blur(16px) saturate(140%);
     /* states */
-    --warn-bg: rgba(251,191,36,.12); --warn-line: rgba(251,191,36,.45); --warn-ink: #fde7b0;
-    --err-bg: rgba(248,113,113,.14); --err-line: rgba(248,113,113,.45); --err-ink: #fecaca;
+    --warn-bg: rgba(255,255,255,.04); --warn-line: rgba(255,255,255,.45); --warn-ink: #ffffff;
+    --err-bg: rgba(255,255,255,.06); --err-line: rgba(255,255,255,.3); --err-ink: #e5e5e5;
     --radius: 16px;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
-         background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 55%, var(--bg-2) 100%) fixed;
+         background: var(--bg-0);
          display: flex; flex-direction: column; overflow: hidden; }
 
-  /* ---- background glow blobs ---- */
-  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35; animation: drift 20s ease-in-out infinite alternate; }
-  .blob.b1 { width: 46vw; height: 46vw; background: #ec4899; top: -12vw; right: -10vw; }
-  .blob.b2 { width: 40vw; height: 40vw; background: #7c3aed; bottom: -14vw; left: -10vw; animation-delay: -7s; }
-  .blob.b3 { width: 28vw; height: 28vw; background: #be185d; top: 40%; left: 45%; opacity: .22; animation-delay: -13s; }
-  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(4vw,3vw) scale(1.12); } }
-  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } #mic.recording { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #mic.recording { animation: none; } }
 
   /* ---- glass primitive ---- */
   .glass, header, footer, .msg.bot, .hero, .suggest {
@@ -42,20 +35,20 @@
     -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass, header, footer, .msg.bot, .hero, .suggest { background: rgba(30,15,45,.85); }
+    .glass, header, footer, .msg.bot, .hero, .suggest { background: rgba(10,10,14,.9); }
   }
 
   /* ---- header ---- */
   header { margin: 14px 16px 0; padding: 12px 18px; border-radius: var(--radius);
            display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   header h1 { font-size: 18px; margin: 0; font-weight: 700; flex: 1; letter-spacing: .01em; }
-  header h1 .brand { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header h1 .brand { color: var(--accent); }
   header h1 small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
   .pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
           background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 5px 12px; }
   .field input[type=text] { width: 84px; padding: 4px 8px; border: 1px solid var(--glass-line); border-radius: 8px;
                             font: inherit; color: var(--ink); background: var(--glass-deep); }
-  .field input::placeholder, #text::placeholder { color: #8f7ea3; }
+  .field input::placeholder, #text::placeholder { color: #737373; }
   .toggle { cursor: pointer; user-select: none; }
   .toggle input { accent-color: var(--accent); }
 
@@ -64,34 +57,34 @@
   #log { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
   .msg { max-width: 80%; padding: 11px 15px; border-radius: var(--radius); word-wrap: break-word; }
   .msg.user { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 5px;
-              box-shadow: 0 6px 24px rgba(236,72,153,.28); }
+              box-shadow: 0 6px 24px rgba(59,130,246,.28); }
   .msg.bot { align-self: flex-start; border-bottom-left-radius: 5px; }
-  .msg.bot.blocked { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+  .msg.bot.blocked { background: var(--warn-bg); border: 1px dashed var(--warn-line); color: var(--warn-ink); }
   .msg.error { align-self: center; background: var(--err-bg); border: 1px solid var(--err-line); color: var(--err-ink);
                font-size: 13px; border-radius: 10px; -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
   .msg.status { align-self: flex-start; color: var(--muted); font-style: italic; background: transparent; padding: 4px 6px; }
   .msg .via { font-size: 11px; opacity: .85; margin-bottom: 2px; }
   .msg strong { color: #fff; }
   .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
-           background: rgba(251,191,36,.85); color: #3b2300; border-radius: 6px; padding: 1px 7px; margin-bottom: 6px; }
+           background: #ffffff; color: #000000; border-radius: 6px; padding: 1px 7px; margin-bottom: 6px; }
   .sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip { font-size: 12px; color: #fbcfe8; background: rgba(236,72,153,.12); border: 1px solid rgba(236,72,153,.32);
+  .chip { font-size: 12px; color: #bfdbfe; background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.32);
           border-radius: 999px; padding: 2px 10px; }
-  .replay { margin-top: 8px; font: inherit; font-size: 12px; background: none; border: none; color: #f9a8d4; cursor: pointer; padding: 0; }
+  .replay { margin-top: 8px; font: inherit; font-size: 12px; background: none; border: none; color: #93c5fd; cursor: pointer; padding: 0; }
   .replay:hover { color: #fff; }
 
   /* ---- empty state ---- */
   .empty { margin-top: 6vh; display: flex; flex-direction: column; gap: 14px; }
   .hero { border-radius: 20px; padding: 26px 24px; text-align: center; }
   .hero h2 { margin: 0 0 6px; font-size: 24px; }
-  .hero h2 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h2 span { color: var(--accent); }
   .hero p { margin: 0; color: var(--muted); }
   .suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .suggest { text-align: left; font: inherit; color: var(--ink); border-radius: var(--radius); padding: 14px 16px; cursor: pointer;
              transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease; }
-  .suggest b { display: block; font-size: 13px; color: #f9a8d4; margin-bottom: 2px; font-weight: 600; }
-  .suggest:hover { transform: translateY(-2px); background: var(--glass-strong); border-color: rgba(236,72,153,.5);
-                   box-shadow: var(--glass-shadow), 0 0 24px rgba(236,72,153,.25); }
+  .suggest b { display: block; font-size: 13px; color: #93c5fd; margin-bottom: 2px; font-weight: 600; }
+  .suggest:hover { transform: translateY(-2px); background: var(--glass-strong); border-color: rgba(59,130,246,.5);
+                   box-shadow: var(--glass-shadow), 0 0 24px rgba(59,130,246,.25); }
 
   /* ---- composer ---- */
   footer { margin: 0 16px 14px; padding: 12px 14px 8px; border-radius: 20px; }
@@ -99,16 +92,16 @@
   #text { flex: 1; padding: 11px 14px; border: 1px solid var(--glass-line); border-radius: 12px; font: inherit;
           color: var(--ink); background: var(--glass-deep); }
   button.primary { background: var(--grad); color: #fff; border: none; border-radius: 12px; padding: 11px 18px;
-                   font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 6px 20px rgba(236,72,153,.3); transition: filter .15s; }
+                   font: inherit; font-weight: 650; cursor: pointer; box-shadow: 0 6px 20px rgba(59,130,246,.3); transition: filter .15s; }
   button.primary:hover:not(:disabled) { filter: brightness(1.1); }
   button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   #mic { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--glass-strong); cursor: pointer;
          display: grid; place-items: center; touch-action: none; -webkit-user-select: none; user-select: none; flex: none; transition: background .15s; }
-  #mic:hover:not(:disabled) { background: rgba(236,72,153,.18); }
+  #mic:hover:not(:disabled) { background: rgba(59,130,246,.18); }
   #mic svg { width: 20px; height: 20px; fill: var(--ink); pointer-events: none; }
   #mic.recording { background: var(--accent); border-color: var(--accent); animation: pulse 1.2s infinite; }
   #mic.recording svg { fill: #fff; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(236,72,153,.6); } 70% { box-shadow: 0 0 0 14px rgba(236,72,153,0); } 100% { box-shadow: 0 0 0 0 rgba(236,72,153,0); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,.6); } 70% { box-shadow: 0 0 0 14px rgba(59,130,246,0); } 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); } }
   .hint { max-width: 820px; margin: 6px auto 0; font-size: 12px; color: var(--muted); min-height: 18px; }
 
   /* ---- focus + scrollbar ---- */
@@ -127,7 +120,6 @@
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
 <header>
   <h1><span class="brand">Acme</span> HR &amp; IT Helpdesk<small>Ask about leave, expenses, benefits, devices, access and more</small></h1>
