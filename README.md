@@ -3,6 +3,8 @@
 An HR/IT helpdesk assistant for a fictional company (Acme Corp). It answers policy questions from a vector store with citations, looks up employee data in Postgres through an MCP server, opens tickets, and blocks prompt injection, off-topic requests and PII leaks. You can talk to it by voice or by text.
 It runs on a free stack: a Groq free-tier LLM, and local models for embeddings, the injection classifier, speech-to-text and text-to-speech. Everything starts with one `docker compose up`.
 
+**Demo video:** https://www.loom.com/share/51be1277bd4e46e4b419a0b392bb283e
+
 ## Requirements checklist
 
 | Requirement | Where it is implemented |
@@ -240,7 +242,7 @@ Observed quirks, reported as-is: in an earlier run the model cited with `【…�
 - **Output:** Kokoro-82M (`af_heart` voice) synthesizes the **redacted** answer to WAV, which the browser plays. If TTS fails, the API returns `audio_b64: null` and the browser falls back to `speechSynthesis`.
 - **`TTS_MAX_CHARS`** (default 300 in `.env.example`): CPU TTS runs at about real time, so only the first ~300 characters are spoken, cut at a sentence boundary. The full answer is always shown as text. Raise it for longer spoken answers or lower it for faster replies.
 
-**Loom demo:** `Loom: <add link>`
+**Loom demo:** [Watch the voice demo on Loom](https://www.loom.com/share/51be1277bd4e46e4b419a0b392bb283e)
 
 ---
 
